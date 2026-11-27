@@ -1,0 +1,137 @@
+/*====================================================*/
+/*====================================================*/
+/*=========== Preloader ============*/
+/*.animation-preloader .pre-counter {
+    display: flex;
+    color: #00D35C;
+    visibility: hidden;
+    font-size: 25vw;
+    font-weight: 100;
+    line-height: 70%;
+    z-index: 2;
+    opacity: 0;
+    transition: all ease 500ms;
+}
+.animation-preloader span {
+    color: #00D35C;
+    visibility: hidden;
+    font-size: 4rem;
+    font-weight: 100;
+    line-height: 110%;
+    z-index: 2;
+    opacity: 0;
+    transition: all ease 500ms;
+}
+@media screen and (max-width: 1140px) {
+    .animation-preloader .pre-counter {
+        font-size: 10rem;
+    }
+}*/
+.loader-71 {
+    position: absolute;
+    width: 300px;
+    height: 2px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-block;
+    background: #fff;
+    overflow: hidden;
+    z-index: 2;
+}
+.loader-71::after {
+    content: "";
+    width: 40%;
+    height: 2px;
+    background: #00D35C;
+    position: absolute;
+    top: 0;
+    left: 0;
+    -webkit-animation: animloader71 1000ms linear infinite;
+            animation: animloader71 1000ms linear infinite;
+}
+@-webkit-keyframes animloader71 {
+    0% {
+        left: 0;
+        transform: translateX(-100%);
+    }
+    100% {
+        left: 100%;
+        transform: translateX(0%);
+    }
+}
+@keyframes animloader71 {
+    0% {
+        left: 0;
+        transform: translateX(-100%);
+    }
+    100% {
+        left: 100%;
+        transform: translateX(0%);
+    }
+}
+.ctn-preloader {
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    cursor: default;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    height: 100%;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    z-index: 9000;
+}
+.ctn-preloader .animation-preloader {
+    background: #12121D;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: end;
+    justify-content: end;
+    padding: 50px;
+}
+.ctn-preloader .loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    font-size: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+.ctn-preloader .loader .loader-section {
+    padding: 0px;
+}
+.ctn-preloader .loader .loader-section .bg {
+    background-color: #12121D;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    -webkit-transition: all 1000ms cubic-bezier(0.77, 0, 0.175, 1);
+    -o-transition: all 1000ms cubic-bezier(0.77, 0, 0.175, 1);
+    transition: all 1000ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+.ctn-preloader.loaded .animation-preloader {
+    opacity: 0;
+    -webkit-transition: 0.3s ease-out;
+    -o-transition: 0.3s ease-out;
+    transition: 0.3s ease-out;
+}
+.ctn-preloader.loaded .loader-section .bg {
+    -webkit-transition: 0.7s 0.3s allcubic-bezier(0.1, 0.1, 0.1, 1);
+    -o-transition: 0.7s 0.3s allcubic-bezier(0.1, 0.1, 0.1, 1);
+    transition: 0.7s 0.3s allcubic-bezier(0.1, 0.1, 0.1, 1);
+}
+.ctn-preloader.loaded .bg {
+    transform: translateY(100%);
+}

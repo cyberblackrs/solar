@@ -1,0 +1,182 @@
+[data-aos="dot-reveal"].aos-init:not(.aos-animate) {
+  opacity: 0;
+}
+
+[data-aos="dot-reveal"].aos-animate {
+  animation: dot-reveal 560ms cubic-bezier(.22, .61, .36, 1) backwards;
+}
+
+[data-aos="dot-reveal"][data-aos-delay].aos-animate {
+  animation-delay: 80ms;
+}
+
+@keyframes dot-reveal {
+  from { opacity: 0; filter: blur(4px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+.hero {
+  --hero-viewport-height: 100vh;
+  --hero-bottom-offset: 0px;
+  height: auto;
+  min-height: calc(var(--hero-viewport-height) - var(--hero-bottom-offset));
+  isolation: isolate;
+  overflow: hidden;
+}
+
+@supports (height: 100svh) {
+  .hero { --hero-viewport-height: 100svh; }
+}
+
+@media (max-width: 1140px) {
+  .hero { --hero-bottom-offset: 40px; }
+}
+
+.hero .back-video {
+  z-index: 0;
+}
+
+.hero .background-video video {
+  inset: 0;
+  z-index: auto;
+}
+
+.hero .black-background-hero {
+  z-index: 1;
+  pointer-events: none;
+}
+
+header a.brand img {
+  display: block;
+  height: auto;
+}
+
+.navgation-top .dot-symbol,
+footer .dot-symbol {
+  width: 62px;
+  height: auto;
+}
+
+section.projetos-slide .swiper-slide .infos {
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  section.projetos-slide .swiper-slide .infos {
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  section.projetos-slide .swiper-slide:hover .infos,
+  section.projetos-slide .swiper-slide:focus-within .infos {
+    opacity: 1;
+  }
+}
+
+section.home-fases .item.dot-phase {
+  display: flex;
+  align-items: flex-end;
+  border-radius: 16px;
+  transition: none;
+}
+
+section.home-fases .dot-phase .img-absolute {
+  filter: none;
+  transition: filter 360ms ease;
+}
+
+section.home-fases .dot-phase .overlay {
+  height: 50%;
+  transition: height 380ms cubic-bezier(.22, .61, .36, 1);
+}
+
+section.home-fases .item.dot-phase .content {
+  position: static;
+  width: 100%;
+  transition: none;
+}
+
+.dot-phase button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dot-phase button::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: '';
+}
+
+.dot-phase button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+section.home-fases .item.dot-phase .content .text-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 360ms cubic-bezier(.22, .61, .36, 1),
+    opacity 210ms ease, visibility 0s 360ms;
+}
+
+.dot-phase .phase-detail {
+  min-height: 0;
+  overflow: hidden;
+}
+
+section.home-fases .dot-phase .phase-detail p {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 2px solid currentColor;
+}
+
+section.home-fases .item.dot-phase.is-expanded .img-absolute {
+  filter: blur(2.5px);
+}
+
+section.home-fases .item.dot-phase.is-expanded .overlay {
+  height: 95%;
+}
+
+section.home-fases .item.dot-phase.is-expanded .content .text-wrapper {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s, 70ms, 0s;
+}
+
+@media (max-width: 760px) {
+  .navgation-top .dot-symbol,
+  footer .dot-symbol {
+    width: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos="dot-reveal"].aos-init {
+    opacity: 1 !important;
+    animation: none;
+  }
+
+  section.home-fases .item.dot-phase .img-absolute,
+  section.home-fases .item.dot-phase .overlay,
+  section.home-fases .item.dot-phase .content .text-wrapper,
+  section.projetos-slide .swiper-slide .infos {
+    transition: none;
+  }
+}
